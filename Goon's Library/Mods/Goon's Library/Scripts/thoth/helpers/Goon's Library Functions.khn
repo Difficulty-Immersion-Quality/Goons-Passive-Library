@@ -1805,12 +1805,14 @@ end
 -- One says condition the other says status gonna kms no cap
 -- TODO: Psuedo status group for Disengage specifically?
 -- TODO: Give them all SG_Ignore_AOO?
-function Goon_HasDisengageCondition()
-    return HasAnyStatus({ 'SG_Disengage', 'DISENGAGE', 'DRUNKEN_TECHNIQUE', 'CLICK_HEELS', 'HALF_MOVEMENT', 'SHADOW_STEALTH' }, {}, {})
+function Goon_HasDisengageCondition(target)
+    target = target or context.Target
+    return HasAnyStatus({ 'SG_Disengage', 'DISENGAGE', 'DRUNKEN_TECHNIQUE', 'CLICK_HEELS', 'HALF_MOVEMENT', 'SHADOW_STEALTH' }, {}, {}, target)
 end
 
-function Goon_HasDashStatus()
-    return HasAnyStatus({ 'DASH', 'DASH_STACKED', 'DASH_STACKED_2', 'GOON_DASH_STACKED_3', 'GOON_DASH_STACKED_4', 'GOON_DASH_STACKED_5', 'GOON_DASH_STACKED_6', 'GOON_DASH_STACKED_7', 'GOON_DASH_STACKED_8', 'GOON_DASH_STACKED_9' }, {}, {})
+function Goon_HasDashStatus(target)
+    target = target or context.Target
+    return HasAnyStatus({ 'DASH', 'DASH_STACKED', 'DASH_STACKED_2', 'GOON_DASH_STACKED_3', 'GOON_DASH_STACKED_4', 'GOON_DASH_STACKED_5', 'GOON_DASH_STACKED_6', 'GOON_DASH_STACKED_7', 'GOON_DASH_STACKED_8', 'GOON_DASH_STACKED_9' }, {}, {}, target)
 end
 
 function Goon_IsDashSpellCategory()
@@ -1842,8 +1844,9 @@ function Goon_IsBanishSpell()
 end
 
 -- TODO: Pseudo status group.
-function Goon_HasSlowStatus()
-    return HasAnyStatus({ 'SLOW', 'TAD_BLACK_HOLE_SLOW', 'MF_BLACK_HOLE_SLOW', 'END_NETHERBRAIN_SLOW', 'LOW_BG_SLOW_WARNING1', 'KICKUP_BOAR', 'LOW_BG_SLOW_WARNING2', 'ABJURE_ENEMY_SLOW', 'LOW_OSKARSBELOVED_SKULL_SLOW' }, {}, {})
+function Goon_HasSlowStatus(target)
+    target = target or context.Target
+    return HasAnyStatus({ 'SLOW', 'TAD_BLACK_HOLE_SLOW', 'MF_BLACK_HOLE_SLOW', 'END_NETHERBRAIN_SLOW', 'LOW_BG_SLOW_WARNING1', 'KICKUP_BOAR', 'LOW_BG_SLOW_WARNING2', 'ABJURE_ENEMY_SLOW', 'LOW_OSKARSBELOVED_SKULL_SLOW' }, {}, {}, target)
 end
 
 -- ==================================== Spells that aren't spells
@@ -2595,58 +2598,70 @@ function Goon_WieldingWeapon(isMeleeWeapon, target)
     return ConditionResult(false)
 end
 
--- TODO: What context do I want?
-function Goon_IsWeapon()
-    if Goon_IsMeleeWeapon().Result  then return ConditionResult(true) end
-    if Goon_IsRangedWeapon().Result then return ConditionResult(true) end
+function Goon_IsWeapon(weapon)
+    weapon = weapon or context.Target
+    if not weapon.IsValid then 
+        return ConditionResult(false) 
+    end
+    if Goon_IsMeleeWeapon(weapon).Result  then return ConditionResult(true) end
+    if Goon_IsRangedWeapon(weapon).Result then return ConditionResult(true) end
     return ConditionResult(false)
 end
 
 -- Just use HasWeaponProperty(WeaponProperties.Melee, context.HitDescription.ThrownObject) instead
-function Goon_IsMeleeWeapon()
-    if Tagged('WPN_BATTLEAXE').Result    then return ConditionResult(true) end
-    if Tagged('WPN_CLUB').Result         then return ConditionResult(true) end
-    if Tagged('WPN_DAGGER').Result       then return ConditionResult(true) end
-    if Tagged('WPN_DART').Result         then return ConditionResult(true) end
-    if Tagged('WPN_FLAIL').Result        then return ConditionResult(true) end
-    if Tagged('WPN_GLAIVE').Result       then return ConditionResult(true) end
-    if Tagged('WPN_GREATAXE').Result     then return ConditionResult(true) end
-    if Tagged('WPN_GREATSWORD').Result   then return ConditionResult(true) end
-    if Tagged('WPN_HALBERD').Result      then return ConditionResult(true) end
-    if Tagged('WPN_HANDAXE').Result      then return ConditionResult(true) end
-    if Tagged('WPN_JAVELIN').Result      then return ConditionResult(true) end
-    if Tagged('WPN_LIGHT_HAMMER').Result then return ConditionResult(true) end
-    if Tagged('WPN_LONGSWORD').Result    then return ConditionResult(true) end
-    if Tagged('WPN_MACE').Result         then return ConditionResult(true) end
-    if Tagged('WPN_MAUL').Result         then return ConditionResult(true) end
-    if Tagged('WPN_MORNINGSTAR').Result  then return ConditionResult(true) end
-    if Tagged('WPN_PIKE').Result         then return ConditionResult(true) end
-    if Tagged('WPN_STAVE').Result        then return ConditionResult(true) end
-    if Tagged('WPN_RAPIER').Result       then return ConditionResult(true) end
-    if Tagged('WPN_SCIMITAR').Result     then return ConditionResult(true) end
-    if Tagged('WPN_SHORTSWORD').Result   then return ConditionResult(true) end
-    if Tagged('WPN_SICKLE').Result       then return ConditionResult(true) end
-    if Tagged('WPN_SPEAR').Result        then return ConditionResult(true) end
-    if Tagged('WPN_TRIDENT').Result      then return ConditionResult(true) end
-    if Tagged('WPN_WAR_PICK').Result     then return ConditionResult(true) end
-    if Tagged('WPN_WARHAMMER').Result    then return ConditionResult(true) end
+function Goon_IsMeleeWeapon(weapon)
+    weapon = weapon or context.Target
+    if not weapon.IsValid then 
+        return ConditionResult(false) 
+    end
+    if Tagged('WPN_BATTLEAXE', weapon).Result    then return ConditionResult(true) end
+    if Tagged('WPN_CLUB', weapon).Result         then return ConditionResult(true) end
+    if Tagged('WPN_DAGGER', weapon).Result       then return ConditionResult(true) end
+    if Tagged('WPN_DART', weapon).Result         then return ConditionResult(true) end
+    if Tagged('WPN_FLAIL', weapon).Result        then return ConditionResult(true) end
+    if Tagged('WPN_GLAIVE', weapon).Result       then return ConditionResult(true) end
+    if Tagged('WPN_GREATAXE', weapon).Result     then return ConditionResult(true) end
+    if Tagged('WPN_GREATSWORD', weapon).Result   then return ConditionResult(true) end
+    if Tagged('WPN_HALBERD', weapon).Result      then return ConditionResult(true) end
+    if Tagged('WPN_HANDAXE', weapon).Result      then return ConditionResult(true) end
+    if Tagged('WPN_JAVELIN', weapon).Result      then return ConditionResult(true) end
+    if Tagged('WPN_LIGHT_HAMMER', weapon).Result then return ConditionResult(true) end
+    if Tagged('WPN_LONGSWORD', weapon).Result    then return ConditionResult(true) end
+    if Tagged('WPN_MACE', weapon).Result         then return ConditionResult(true) end
+    if Tagged('WPN_MAUL', weapon).Result         then return ConditionResult(true) end
+    if Tagged('WPN_MORNINGSTAR', weapon).Result  then return ConditionResult(true) end
+    if Tagged('WPN_PIKE', weapon).Result         then return ConditionResult(true) end
+    if Tagged('WPN_STAVE', weapon).Result        then return ConditionResult(true) end
+    if Tagged('WPN_RAPIER', weapon).Result       then return ConditionResult(true) end
+    if Tagged('WPN_SCIMITAR', weapon).Result     then return ConditionResult(true) end
+    if Tagged('WPN_SHORTSWORD', weapon).Result   then return ConditionResult(true) end
+    if Tagged('WPN_SICKLE', weapon).Result       then return ConditionResult(true) end
+    if Tagged('WPN_SPEAR', weapon).Result        then return ConditionResult(true) end
+    if Tagged('WPN_TRIDENT', weapon).Result      then return ConditionResult(true) end
+    if Tagged('WPN_WAR_PICK', weapon).Result     then return ConditionResult(true) end
+    if Tagged('WPN_WARHAMMER', weapon).Result    then return ConditionResult(true) end
     return ConditionResult(false)
 end
 
 -- Just use HasWeaponProperty(WeaponProperties.Ammunition, context.HitDescription.ThrownObject) instead
-function Goon_IsRangedWeapon()
-    if Tagged('WPN_HAND_CROSSBOW').Result  then return ConditionResult(true) end
-    if Tagged('WPN_HEAVY_CROSSBOW').Result then return ConditionResult(true) end
-    if Tagged('WPN_LIGHT_CROSSBOW').Result then return ConditionResult(true) end
-    if Tagged('WPN_LONGBOW').Result        then return ConditionResult(true) end
-    if Tagged('WPN_SHORTBOW').Result       then return ConditionResult(true) end
-    if Tagged('WPN_SLING').Result          then return ConditionResult(true) end
-    if Tagged('FIREARM_MOD').Result        then return ConditionResult(true) end
+function Goon_IsRangedWeapon(weapon)
+    weapon = weapon or context.Target
+    if not weapon.IsValid then 
+        return ConditionResult(false) 
+    end
+    if Tagged('WPN_HAND_CROSSBOW', weapon).Result  then return ConditionResult(true) end
+    if Tagged('WPN_HEAVY_CROSSBOW', weapon).Result then return ConditionResult(true) end
+    if Tagged('WPN_LIGHT_CROSSBOW', weapon).Result then return ConditionResult(true) end
+    if Tagged('WPN_LONGBOW', weapon).Result        then return ConditionResult(true) end
+    if Tagged('WPN_SHORTBOW', weapon).Result       then return ConditionResult(true) end
+    if Tagged('WPN_SLING', weapon).Result          then return ConditionResult(true) end
+    if Tagged('FIREARM_MOD', weapon).Result        then return ConditionResult(true) end
     return ConditionResult(false)
 end
 
-function Goon_IsThrownWeapon()
-    return HasWeaponProperty(WeaponProperties.Thrown)
+function Goon_IsThrownWeapon(weapon)
+    weapon = weapon or context.Target
+    return HasWeaponProperty(WeaponProperties.Thrown, weapon)
 end
 
 function Goon_IsThrownWeaponThrow(weapon)
@@ -2654,8 +2669,9 @@ function Goon_IsThrownWeaponThrow(weapon)
     return HasWeaponProperty(WeaponProperties.Thrown, weapon)
 end
 
-function Goon_IsMeleeNotThrownWeapon()
-    return HasWeaponProperty(WeaponProperties.Melee) & ~HasWeaponProperty(WeaponProperties.Thrown)
+function Goon_IsMeleeNotThrownWeapon(weapon)
+    weapon = weapon or context.Target
+    return HasWeaponProperty(WeaponProperties.Melee, weapon) & ~HasWeaponProperty(WeaponProperties.Thrown, weapon)
 end
 
 function Goon_IsMeleeNotThrownWeaponThrow(weapon)
@@ -2663,37 +2679,53 @@ function Goon_IsMeleeNotThrownWeaponThrow(weapon)
     return HasWeaponProperty(WeaponProperties.Melee, weapon) & ~HasWeaponProperty(WeaponProperties.Thrown, weapon)
 end
 
-function Goon_IsAxe()
-    if Tagged('WPN_BATTLEAXE').Result then return ConditionResult(true) end
-    if Tagged('WPN_GREATAXE').Result  then return ConditionResult(true) end
-    if Tagged('WPN_HANDAXE').Result   then return ConditionResult(true) end
+function Goon_IsAxe(weapon)
+    weapon = weapon or context.Target
+    if not weapon.IsValid then 
+        return ConditionResult(false) 
+    end
+    if Tagged('WPN_BATTLEAXE', weapon).Result then return ConditionResult(true) end
+    if Tagged('WPN_GREATAXE', weapon).Result  then return ConditionResult(true) end
+    if Tagged('WPN_HANDAXE', weapon).Result   then return ConditionResult(true) end
     return ConditionResult(false)
 end
 
-function Goon_IsPolearm()
-    if Tagged('WPN_GLAIVE').Result  then return ConditionResult(true) end
-    if Tagged('WPN_HALBERD').Result then return ConditionResult(true) end
-    if Tagged('WPN_JAVELIN').Result then return ConditionResult(true) end
-    if Tagged('WPN_PIKE').Result    then return ConditionResult(true) end
-    if Tagged('WPN_STAVE').Result   then return ConditionResult(true) end
-    if Tagged('WPN_SPEAR').Result   then return ConditionResult(true) end
-    if Tagged('WPN_TRIDENT').Result then return ConditionResult(true) end
+function Goon_IsPolearm(weapon)
+    weapon = weapon or context.Target
+    if not weapon.IsValid then 
+        return ConditionResult(false) 
+    end
+    if Tagged('WPN_GLAIVE', weapon).Result  then return ConditionResult(true) end
+    if Tagged('WPN_HALBERD', weapon).Result then return ConditionResult(true) end
+    if Tagged('WPN_JAVELIN', weapon).Result then return ConditionResult(true) end
+    if Tagged('WPN_PIKE', weapon).Result    then return ConditionResult(true) end
+    if Tagged('WPN_STAVE', weapon).Result   then return ConditionResult(true) end
+    if Tagged('WPN_SPEAR', weapon).Result   then return ConditionResult(true) end
+    if Tagged('WPN_TRIDENT', weapon).Result then return ConditionResult(true) end
     return ConditionResult(false)
 end
 
-function Goon_IsSword()
-    if Tagged('WPN_GREATSWORD').Result then return ConditionResult(true) end
-    if Tagged('WPN_LONGSWORD').Result  then return ConditionResult(true) end
-    if Tagged('WPN_RAPIER').Result     then return ConditionResult(true) end
-    if Tagged('WPN_SCIMITAR').Result   then return ConditionResult(true) end
-    if Tagged('WPN_SHORTSWORD').Result then return ConditionResult(true) end
+function Goon_IsSword(weapon)
+    weapon = weapon or context.Target
+    if not weapon.IsValid then 
+        return ConditionResult(false) 
+    end
+    if Tagged('WPN_GREATSWORD', weapon).Result then return ConditionResult(true) end
+    if Tagged('WPN_LONGSWORD', weapon).Result  then return ConditionResult(true) end
+    if Tagged('WPN_RAPIER', weapon).Result     then return ConditionResult(true) end
+    if Tagged('WPN_SCIMITAR', weapon).Result   then return ConditionResult(true) end
+    if Tagged('WPN_SHORTSWORD', weapon).Result then return ConditionResult(true) end
     return ConditionResult(false)
 end
 
-function Goon_IsHammer()
-    if Tagged('WPN_LIGHT_HAMMER').Result then return ConditionResult(true) end
-    if Tagged('WPN_MAUL').Result         then return ConditionResult(true) end
-    if Tagged('WPN_WARHAMMER').Result    then return ConditionResult(true) end
+function Goon_IsHammer(weapon)
+    weapon = weapon or context.Target
+    if not weapon.IsValid then 
+        return ConditionResult(false) 
+    end
+    if Tagged('WPN_LIGHT_HAMMER', weapon).Result then return ConditionResult(true) end
+    if Tagged('WPN_MAUL', weapon).Result         then return ConditionResult(true) end
+    if Tagged('WPN_WARHAMMER', weapon).Result    then return ConditionResult(true) end
     return ConditionResult(false)
 end
 
