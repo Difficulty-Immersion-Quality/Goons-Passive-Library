@@ -1505,7 +1505,7 @@ end
 function Goon_IsSneakAttack()
     if HasUseCosts('SneakAttack_Charge').Result then return ConditionResult(true) end
     if Goon_IsSneakAttackSpell().Result         then return ConditionResult(true) end
-    if Goon_IsSneakAttackInterrupt().Result     then return ConditionResult(true) end
+    -- if Goon_IsSneakAttackInterrupt().Result     then return ConditionResult(true) end
     return ConditionResult(false)
 end
 
@@ -1524,27 +1524,26 @@ function Goon_IsSneakAttackSpell()
     return ConditionResult(false)
 end
 
-function Goon_IsSneakAttackInterrupt()
-    if Goon_IsUACunningStrikeSneakAttack().Result                                            then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_SneakAttack') ~= nil                    then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_LHB_Justicar_ConsecratedStrike') ~= nil then return ConditionResult(true) end
-    return ConditionResult(false)
-end
+-- function Goon_IsSneakAttackInterrupt()
+--     if Goon_IsUACunningStrikeSneakAttack().Result                                            then return ConditionResult(true) end
+--     if string.match(context.InterruptId, '^Interrupt_SneakAttack') ~= nil                    then return ConditionResult(true) end
+--     if string.match(context.InterruptId, '^Interrupt_LHB_Justicar_ConsecratedStrike') ~= nil then return ConditionResult(true) end
+--     return ConditionResult(false)
+-- end
 
-function Goon_IsUACunningStrikeSneakAttack()
-    if string.match(context.InterruptId, '^Goon_Interrupt_DWE_SneakAttack') ~= nil then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_DWE_SneakAttack') ~= nil      then return ConditionResult(true) end
-    if string.match(context.InterruptId, 'Interrupt_DWE_CunningStrike') ~= nil     then return ConditionResult(true) end
-    return ConditionResult(false)
-end
+-- function Goon_IsUACunningStrikeSneakAttack()
+--     if string.match(context.InterruptId, '^Goon_Interrupt_DWE_SneakAttack') ~= nil then return ConditionResult(true) end
+--     if string.match(context.InterruptId, '^Interrupt_DWE_SneakAttack') ~= nil      then return ConditionResult(true) end
+--     if string.match(context.InterruptId, 'Interrupt_DWE_CunningStrike') ~= nil     then return ConditionResult(true) end
+--     return ConditionResult(false)
+-- end
 
 -- ==================================== Flourishes
 
--- TODO: Fill this out with the custom reactions and temporary spells!
 function Goon_IsFlourish()
     if Goon_IsFlourishSpell().Result          then return ConditionResult(true) end
     if Goon_IsFlourishTemporarySpell().Result then return ConditionResult(true) end
-    if Goon_IsFlourishInterrupt().Result      then return ConditionResult(true) end
+    -- if Goon_IsFlourishInterrupt().Result      then return ConditionResult(true) end
     return ConditionResult(false)
 end
 
@@ -1569,10 +1568,10 @@ function Goon_IsFlourishTemporarySpell()
     return ConditionResult(false)
 end
 
-function Goon_IsFlourishInterrupt()
-    return -- _Defensive, _Mobile, _Slashing
-           ConditionResult(string.match(context.InterruptId, '^Goon_Interrupt_BladeFlourish_') ~= nil)
-end
+-- function Goon_IsFlourishInterrupt()
+--     return -- _Defensive, _Mobile, _Slashing
+--            ConditionResult(string.match(context.InterruptId, '^Goon_Interrupt_BladeFlourish_') ~= nil)
+-- end
 
 -- ==================================== Bardic Inspiration
 
@@ -1604,7 +1603,7 @@ end
 
 function Goon_IsDivineSmite()
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine').Result                              then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine') ~= nil                         then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine') ~= nil                         then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Unlock').Result                       then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Critical_Unlock').Result              then return ConditionResult(true) end
     -- Paladin and Oaths DnD 5R PHB2024 by ChizFreak
@@ -1612,13 +1611,13 @@ function Goon_IsDivineSmite()
     if IsSpellChildOrVariantFromContext('Target_PPHB2024_Smite_Divine_Free_Melee').Result          then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_PPHB2024_Smite_Divine_Free_Unarmed').Result        then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Unarmed').Result                      then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Unarmed') ~= nil                 then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Unarmed') ~= nil                 then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Unarmed_Unlock').Result               then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Unarmed_Critical_Unlock').Result      then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_RWI_Smite_Divine').Result                          then return ConditionResult(true) end  -- I dunno, it's there in the khn anyway
     --  Unholy Smite for Oathbreakers by ChizFreak
     if IsSpellChildOrVariantFromContext('Target_CHIZ_Unholy_Smite').Result                         then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_CHIZ_Unholy_Smite') ~= nil                    then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_CHIZ_Unholy_Smite') ~= nil                    then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_CHIZ_Unholy_Smite_Unlock').Result                  then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_CHIZ_Unholy_Smite_Unlock_Critical').Result         then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_CHIZ_Unholy_Smite_Unarmed_Unlock').Result          then return ConditionResult(true) end
@@ -1628,55 +1627,55 @@ function Goon_IsDivineSmite()
     if IsSpellChildOrVariantFromContext('Target_RWI_CHIZ_Unholy_Smite').Result                     then return ConditionResult(true) end
     -- Unholy Smite - Empowering Oathbreakers (And Other Paladin Subclasses) by GraphicFade
     if IsSpellChildOrVariantFromContext('Target_Smite_Unholy_Oathbreaker').Result                  then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Unholy_Oathbreaker') ~= nil             then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Unholy_Oathbreaker') ~= nil             then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Unholy_Oathbreaker_Unlock').Result           then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Unholy_OB_Reaction').Result                  then return ConditionResult(true) end
     -- Beyond Divine Smite by GraphicFade
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Acid').Result                         then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Acid') ~= nil                    then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Acid') ~= nil           then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Acid') ~= nil                    then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Acid') ~= nil           then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Chaos').Result                        then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Chaos') ~= nil                   then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Chaos') ~= nil          then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Chaos') ~= nil                   then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Chaos') ~= nil          then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Cold').Result                         then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Cold') ~= nil                    then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Cold') ~= nil           then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Cold') ~= nil                    then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Cold') ~= nil           then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Fire').Result                         then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Fire') ~= nil                    then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Fire') ~= nil           then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Fire') ~= nil                    then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Fire') ~= nil           then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Force').Result                        then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Force') ~= nil                   then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Force') ~= nil          then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Force') ~= nil                   then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Force') ~= nil          then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Lightning').Result                    then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Lightning') ~= nil               then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Lightning') ~= nil      then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Lightning') ~= nil               then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Lightning') ~= nil      then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Necro').Result                        then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Necro') ~= nil                   then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Necro') ~= nil          then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Necro') ~= nil                   then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Necro') ~= nil          then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Poison').Result                       then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Poison') ~= nil                  then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Poison') ~= nil         then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Poison') ~= nil                  then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Poison') ~= nil         then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Psychic').Result                      then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Psychic') ~= nil                 then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Psychic') ~= nil        then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Psychic') ~= nil                 then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Psychic') ~= nil        then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_Thunder').Result                      then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Thunder') ~= nil                 then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Thunder') ~= nil        then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Thunder') ~= nil                 then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_Thunder') ~= nil        then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('Target_Smite_Divine_War').Result                          then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_War') ~= nil                     then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_War') ~= nil            then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_War') ~= nil                     then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Divine_Critical_War') ~= nil            then return ConditionResult(true) end
     -- Blackguard smites by Xarara
     -- TODO: Add support for Hell Knight and Death Knight subclass variants if they get released.
     if IsSpellChildOrVariantFromContext('TARGET_SMITE_PROFANE').Result                             then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^INTERRUPT_SMITE_PROFANE') ~= nil                        then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^INTERRUPT_SMITE_PROFANE') ~= nil                        then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('TARGET_SMITE_PROFANE_BLOOD').Result                       then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^INTERRUPT_SMITE_PROFANE_BLOOD') ~= nil                  then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^INTERRUPT_SMITE_PROFANE_BLOOD') ~= nil                  then return ConditionResult(true) end
     -- Mizora's Rewards by malonkey1
     if IsSpellChildOrVariantFromContext('Target_Smite_Eldritch').Result                            then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Eldritch') ~= nil                       then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Eldritch') ~= nil                       then return ConditionResult(true) end
     -- Oathbreaker Reborn by K_Constantine and faceplug
     if IsSpellChildOrVariantFromContext('Target_Smite_Malicious').Result                           then return ConditionResult(true) end
-    if string.match(context.InterruptId, '^Interrupt_Smite_Malicious') ~= nil                      then return ConditionResult(true) end
+    -- if string.match(context.InterruptId, '^Interrupt_Smite_Malicious') ~= nil                      then return ConditionResult(true) end
     return ConditionResult(false)
 end
 
