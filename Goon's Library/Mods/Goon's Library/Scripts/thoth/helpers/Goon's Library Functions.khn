@@ -1742,6 +1742,9 @@ function Goon_IsSmiteSpells()
     if IsSpellChildOrVariantFromContext('TARGET_NECROTIZING_SMITE_BLOOD_SEIZURE').Result                        then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('TARGET_NECROTIZING_SMITE_BLOOD_SLIMY_DOOM').Result                     then return ConditionResult(true) end
     if IsSpellChildOrVariantFromContext('TARGET_SMITE_VAMPIRIC').Result                                         then return ConditionResult(true) end  -- Vampiric
+    -- Some stuff listed in Paladin and Oaths DnD 5R PHB2024 by ChizFreak. I dunno what it be.
+    if IsSpellChildOrVariantFromContext('Target_BME_WildSmite').Result                                          then return ConditionResult(true) end
+    if IsSpellChildOrVariantFromContext('Target_BME_PrimalSmite').Result                                        then return ConditionResult(true) end
     return ConditionResult(false)
 end
 
